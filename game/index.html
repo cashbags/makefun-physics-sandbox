@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDALWRIGHT — build cranes, rafts and catapults in a tidal salvage yard</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #141a22; color: #f2f0e4;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    height: 720px; overflow: hidden; }
+  #app { position: relative; width: 1280px; height: 720px; margin: 0 auto; overflow: hidden; }
+  #toolbar { position: absolute; left: 0; top: 52px; width: 224px; height: 668px;
+    overflow-y: auto; background: rgba(27, 34, 44, 0.95);
+    border-right: 1px solid #2e3742; z-index: 5; }
+  #stage { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; }
+  canvas#yard { display: block; width: 1280px; height: 720px; cursor: crosshair; }
+  .toolbar { padding: 10px; }
+  .tb-title { font-size: 11px; letter-spacing: 2px; color: #f7c873;
+    margin: 12px 0 6px; font-weight: 700; }
+  .tb-title:first-child { margin-top: 0; }
+  .tb-btn { display: block; width: 100%; text-align: left; margin: 3px 0;
+    padding: 7px 9px; font-size: 12px; font-weight: 600; color: #f2f0e4;
+    background: #2a3442; border: 1px solid #3d4750; border-radius: 4px; cursor: pointer; }
+  .tb-btn:hover { background: #35424f; }
+  .tb-btn.active { background: #8a6a38; border-color: #f7c873; color: #fff; }
+  .tb-btn.tb-danger.active { background: #7a2820; border-color: #e88a7a; }
+  .tb-btn.tb-mat::before { content: "■ "; color: var(--swatch, #fff); }
+  .tb-btn.tb-storm { color: #c8d4de; }
+  .tb-select { width: 100%; margin: 3px 0; padding: 7px; font-size: 12px;
+    background: #2a3442; color: #f2f0e4; border: 1px solid #3d4750; border-radius: 4px; }
+  .tb-hint { font-size: 11px; line-height: 1.5; color: #9fb0bd; margin: 6px 0; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage"><canvas id="yard" width="1280" height="720"></canvas></div>
+  <div id="toolbar" aria-label="Build toolbar"></div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
